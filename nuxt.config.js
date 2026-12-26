@@ -89,7 +89,13 @@ export default {
     ],
   },
 
-  serverMiddleware: ["~/api/contact.js"],
+  // 開発時は Nuxt が、公開時は Firebase Functions が同じ API を動かす
+  serverMiddleware: ["~/functions/contact.js"],
+
+  // 送信先を表示中のサイト自身にする（未設定だと localhost:3000 になる）
+  axios: {
+    browserBaseURL: "/",
+  },
 
   build: {
     transpile: ["gsap"],
