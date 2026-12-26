@@ -45,6 +45,8 @@
             <label for="message">お問い合わせ詳細 (課題感、理想、期待、など)<span class="required-text">必須</span></label>
             <textarea id="message" v-model="form.message" placeholder="お問い合わせ内容" required></textarea>
           </div>
+          <!-- 自動送信よけ。人には見えない項目 -->
+          <input v-model="form.website" class="hidden-field" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit">送信</button>
           <p v-if="successMessage">{{ successMessage }}</p>
         </form>
@@ -64,7 +66,8 @@ export default {
         email: '',
         message: '',
         company: '',
-        inquiryType: ''
+        inquiryType: '',
+        website: ''
       },
       successMessage: ''
     }
@@ -120,6 +123,10 @@ export default {
     border-radius: 8px;
     border: 1px solid transparent;
     font-weight: 300;
+  }
+
+  &__contact-form .hidden-field {
+    display: none;
   }
 
   &__contact-form button {
