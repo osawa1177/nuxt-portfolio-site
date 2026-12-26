@@ -98,6 +98,9 @@ export default {
         config.node = { fs: "empty" };
       }
 
+      // webpack 4 は markdown-it 14 の .mjs を扱えないため、単体ビルド版を使う
+      config.resolve.alias['markdown-it$'] = 'markdown-it/dist/markdown-it.min.js';
+
       config.module.rules.push({
         test: /\.md$/,
         use: "raw-loader",
